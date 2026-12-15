@@ -1,0 +1,47 @@
+# Tells the ME website to rebuild when the book export changes.
+#
+# The site (JJtmc1234/ME-Website) publishes LEMFS-book.md at
+# multiverse-enterprises.com/lemfs and also rebuilds hourly on its own, so this
+# only makes updates instant. If it fails or the secret is missing, the hourly
+# rebuild still picks the change up.
+#
+# ME_WEBSITE_DISPATCH_TOKEN is a fine grained token limited to ME-Website with
+# Contents: read and write, which is what sending a dispatch event needs.
+name: Notify website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - LEMFS-book.md
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: notify-site
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the website to rebuild
+        env:
+          TOKEN: ${{ secrets.ME_WEBSITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "ME_WEBSITE_DISPATCH_TOKEN is not set, relying on the hourly rebuild"
+            exit 0
+          fi
+          status=$(curl -sS -o /tmp/response -w '%{http_code}' -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $TOKEN" \
+            https://api.github.com/repos/JJtmc1234/ME-Website/dispatches \
+            -d '{"event_type":"lemfs-updated"}')
+          if [ "$status" != "204" ]; then
+            echo "dispatch failed with HTTP $status" >&2
+            cat /tmp/response >&2
+            exit 1
+          fi
+          echo "website rebuild requested"

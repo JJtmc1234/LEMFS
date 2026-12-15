@@ -321,7 +321,7 @@ Two more things worth knowing:
 su -
 ```
 
-It asks for the root password (typing shows nothing, not even dots; that is normal). The prompt changes: `root@lemfs-host:~#`. The `#` instead of `$` is the warning sign. Anything you do now can change or delete anything on the VM. That is fine, because it is a throwaway VM and you have a snapshot, but stay alert. Type `exit` to go back to being an ordinary user. We will stay root for the whole book. (There is no `sudo` on this setup because you set a root password. That is how Debian does it, and you do not need it.)
+It asks for the root password (typing shows nothing, not even dots; that is normal). The prompt changes: `root@lemfs-host:~#`. The `#` instead of `$` is the warning sign. Anything you do now can change or delete anything on the VM. That is fine, because it is a throwaway VM and you have a snapshot, but stay alert. Type `exit` to go back to being an ordinary user. We will stay root for the whole book. (You will not use `sudo` in this book. You set a root password, so su - is all you need.)
 
 **How to get the book's commands into the VM.** Every listing in the book is long, and typing it by hand is miserable. You have two good options:
 
@@ -355,7 +355,7 @@ fail=0
 say() { printf '%-6s %s\n' "$1" "$2"; if [ "$1" = FAIL ]; then fail=1; fi; return 0; }
 
 # 1. Are you root, on 64-bit x86 Linux?
-[ "$(id -u)" = 0 ]          && say ok "running as root"            || say FAIL "not root (open a root shell: su - or sudo -i)"
+[ "$(id -u)" = 0 ]          && say ok "running as root"            || say FAIL "not root (open a root shell: su -)"
 [ "$(uname -s)" = Linux ]   && say ok "Linux"                      || say FAIL "this is not Linux"
 [ "$(uname -m)" = x86_64 ]  && say ok "x86-64 CPU"                 || say FAIL "CPU is $(uname -m); LEMFS needs x86_64"
 
@@ -394,7 +394,7 @@ sh ch0-preflight.sh
 | `sha256sum: FAILED` on a download | A broken or changed download | Delete that file and run the listing again. Do not continue past a failed hash. |
 | `command not found` for `kaem`, `M1`, `catm` or `M2-Planet` | A fresh shell that forgot the environment | `cd ~/lemfs/mes && . ./env.sh`, then retry. |
 | `Segmentation fault` while building Mes | The wrong M2-Planet version | Re-run the Chapter 16 listing, then Chapter 17. |
-| `Permission denied` | You are not root | Open a root shell (`su -` or `sudo -i`) and stay in it. |
+| `Permission denied` | You are not root | Open a root shell (`su -`) and stay in it. |
 | `No space left on device` | Out of room in `~/lemfs` | Check `df -h ~/lemfs`, free some space, re-run the listing. |
 | `wget` fails or returns 403/404 | The network or a firewall in the way | Run the preflight again; try the URL in a browser. |
 | `cannot execute binary file` in Chapters 21 and 22 | Your kernel will not run 32-bit programs | Use a standard distribution kernel (they do), or skip the 32-bit chapters for now. |

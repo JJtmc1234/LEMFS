@@ -14,7 +14,7 @@ TinyCC (`tcc`) is a C compiler small enough to be built by MesCC and good enough
 
 Same idea as Chapter 19: fetch a pinned tarball, check its hash, apply one small patch, let MesCC compile all of TinyCC into assembly (readable machine instructions), then link it. MesCC grumbles a lot while doing this (it prints type warnings), so the grumbling goes into a log file.
 
-```sh
+```bash
 cd ~/lemfs
 set +H
 cat > ch20-1.sh <<'EOF'
@@ -22,7 +22,8 @@ cat > ch20-1.sh <<'EOF'
 cd ~/lemfs/mes
 set -e
 . ./env.sh
-M=$B/mes-0.28
+M=$B/mes-0.28su -
+
 
 # 1. Fetch the exact tarball live-bootstrap uses, and check it
 wget -q -nc https://lilypond.org/janneke/tcc/tcc-0.9.26-1147-gee75a10c.tar.gz

@@ -375,7 +375,7 @@ Two more things worth knowing:
 su -
 ```
 
-It asks for the root password (typing shows nothing, not even dots; that is normal). The prompt changes: `root@lemfs-host:~#`. The `#` instead of `$` is the warning sign. Anything you do now can change or delete anything on the VM. That is fine, because it is a throwaway VM and you have a snapshot, but stay alert. Type `exit` to go back to being an ordinary user. We will stay root for the whole book. (There is no `sudo` on this setup because you set a root password. That is how Debian does it, and you do not need it.)
+It asks for the root password (typing shows nothing, not even dots; that is normal). The prompt changes: `root@lemfs-host:~#`. The `#` instead of `$` is the warning sign. Anything you do now can change or delete anything on the VM. That is fine, because it is a throwaway VM and you have a snapshot, but stay alert. Type `exit` to go back to being an ordinary user. We will stay root for the whole book. (You will not use `sudo` in this book. You set a root password, so su - is all you need.)
 
 **How to get the book's commands into the VM.** Every listing in the book is long, and typing it by hand is miserable. You have two good options:
 
@@ -409,7 +409,7 @@ fail=0
 say() { printf '%-6s %s\n' "$1" "$2"; if [ "$1" = FAIL ]; then fail=1; fi; return 0; }
 
 # 1. Are you root, on 64-bit x86 Linux?
-[ "$(id -u)" = 0 ]          && say ok "running as root"            || say FAIL "not root (open a root shell: su - or sudo -i)"
+[ "$(id -u)" = 0 ]          && say ok "running as root"            || say FAIL "not root (open a root shell: su -)"
 [ "$(uname -s)" = Linux ]   && say ok "Linux"                      || say FAIL "this is not Linux"
 [ "$(uname -m)" = x86_64 ]  && say ok "x86-64 CPU"                 || say FAIL "CPU is $(uname -m); LEMFS needs x86_64"
 
@@ -448,7 +448,7 @@ sh ch0-preflight.sh
 | `sha256sum: FAILED` on a download | A broken or changed download | Delete that file and run the listing again. Do not continue past a failed hash. |
 | `command not found` for `kaem`, `M1`, `catm` or `M2-Planet` | A fresh shell that forgot the environment | `cd ~/lemfs/mes && . ./env.sh`, then retry. |
 | `Segmentation fault` while building Mes | The wrong M2-Planet version | Re-run the Chapter 16 listing, then Chapter 17. |
-| `Permission denied` | You are not root | Open a root shell (`su -` or `sudo -i`) and stay in it. |
+| `Permission denied` | You are not root | Open a root shell (`su -`) and stay in it. |
 | `No space left on device` | Out of room in `~/lemfs` | Check `df -h ~/lemfs`, free some space, re-run the listing. |
 | `wget` fails or returns 403/404 | The network or a firewall in the way | Run the preflight again; try the URL in a browser. |
 | `cannot execute binary file` in Chapters 21 and 22 | Your kernel will not run 32-bit programs | Use a standard distribution kernel (they do), or skip the 32-bit chapters for now. |
@@ -487,6 +487,8 @@ By the end of this chapter you'll have a disk carved into partitions, formatted,
 
 LEMFS needs three things: a Linux machine to build on, a root shell on it, and somewhere to build. The build machine can be anything that runs x86-64 Linux: a laptop, a spare box, a cloud server, or a virtual machine on your own computer. A virtual machine is the comfortable choice, because the worst thing this chapter can do is partition the wrong disk, and a VM's disks are disposable. Real hardware works too. It just has fewer undo buttons.
 
+**Coming from Part 0?** Good news: you already have all three. Your build machine is the `lemfs-host` VM, you became root with `su -`, and the preflight said `Good to go.` Your target is the second, empty disk you added in §0.9 (about 64 GB, usually `/dev/sdb`; the Debian disk you booted from is `/dev/sda`, and §1.2 shows you how to tell them apart anyway). Your firmware is **BIOS** if you used VirtualBox with *Enable EFI* left unticked, and **UEFI** if you used Hyper-V Manager with a Generation 2 VM. Remember that choice for §1.3. You still need to run the install block at the end of this section; it fetches the partitioning tools and takes a few minutes.
+
 | Thing | You need | The author used |
 | --- | --- | --- |
 | Build machine | Any x86-64 Linux with a root shell, a few cores and about 4 GiB of RAM | Debian 13 with KDE, in a QEMU/KVM guest (36 vCPUs and 64 GiB of RAM, which is a ridiculous amount of machine for something this small) |
@@ -496,7 +498,7 @@ LEMFS needs three things: a Linux machine to build on, a root shell on it, and s
 
 Think of the build machine as the foreman on a construction site. It has a truck, a crane and a coffee machine. It does not get to design the building, and none of its parts go into the building. We'll borrow its kernel to run our programs and its basic tools to inspect and copy things, and that's all.
 
-No `sudo` here. Open a root shell (an administrator login) once (`su -` or `sudo -i`) and stay in it. The machine is a sandbox we can wreck and rebuild.
+No `sudo` here. Open a root shell (an administrator login) once (`su -`) and stay in it. The machine is a sandbox we can wreck and rebuild.
 
 First, bring the machine up to date and make sure all seven partitioning tools are installed, because §1.4 teaches all of them. This is the one place where the host's package manager does real work. It installs tools for *us* to use, and none of it goes into LEMFS.
 
@@ -838,7 +840,7 @@ partprobe "$LEMFS_DISK" && udevadm settle
 . ~/lemfs/env.sh && lemfs_safe && cfdisk "$LEMFS_DISK"
 ```
 
-*Status: every other recipe in this chapter was run and checked by the author. `cfdisk` and `cgdisk` are full-screen programs, so those two are described from their menus and are still waiting for a run. If a prompt reads differently on your version, believe the screen.*
+*Status: every recipe in this chapter was run and checked by the author, except `cgdisk`, which is still described from its menus. `cfdisk` was run in a terminal emulator (util-linux 2.39.3): the UEFI and BIOS recipes below produced exactly the same table as `fdisk`. If a prompt reads differently on your version, believe the screen.*
 
 **Before you open it (30 seconds).** Three things, in this order:
 
@@ -868,7 +870,9 @@ partprobe "$LEMFS_DISK" && udevadm settle
 | Up / Down | Select a row |
 | Left / Right | Select a menu item |
 | Enter | Run the selected menu item |
-| Backspace or Esc | Back out of a prompt (not a write) |
+| Backspace | Erase a character in a text box, such as the pre-filled size |
+| Home | Jump to the top of a list (the type list starts with EFI System) |
+| Esc | Back out of a prompt (not a write) |
 | `Write`, then the word `yes` | The only thing that changes the disk |
 
 **If something looks wrong:**
@@ -889,14 +893,14 @@ After `Write` and `Quit`, run the **Verify from the shell** block in §1.4. If t
 | --- | --- | --- |
 | `Select label type` | Choose `gpt`, Enter | Only appears on a blank disk. If it doesn't, reset with the `wipefs` line from §1.3. |
 | The `Free space` row | Menu `New`, Enter |  |
-| `Partition size:` | `512M`, Enter |  |
-| The new partition row | Menu `Type`, Enter | The new partition starts as `Linux filesystem`, which is wrong for an ESP. |
-| The type list | Move to `EFI System`, Enter |  |
-| The `Free space` row below it | Menu `New`, Enter, then Enter again | The default size is the rest of the disk, and the default type is right. |
-| Menu `Write`, Enter | Type the whole word `yes`, Enter | `y` alone is refused. |
+| `Partition size:` | `512M`, Enter |  The box starts filled in with the whole free space (say `1.5G`). Press **Backspace** until it is empty, then type. Typing straight after it gives `1.5G512M`, and cfdisk says `Failed to parse size`. |
+| The new partition row | Menu `Type`: press Right once, then Enter | The new partition starts as `Linux filesystem`, which is wrong for an ESP. After a new partition the menu highlight starts on Quit, so one press of Right lands on Type. |
+| The type list | Move to `EFI System`: press Home to jump to it, then Enter |  |
+| The `Free space` row below it | Press Down once, then menu `New`, Enter, then Enter again | The default size is the rest of the disk, and the default type is right. |
+| Menu `Write` (Right three times from Quit), Enter | Type the whole word `yes`, Enter | `y` alone is refused. |
 | Menu `Quit`, Enter |  |  |
 
-**BIOS:** the same, except the size is `1M` and the type you choose is `BIOS boot`.
+**BIOS:** the same, except the size is `1M` and, in the type list, you press Home and then Down three times to reach `BIOS boot`.
 
 **Checkpoint:** run the verify block in §1.4 ("Verify from the shell"). The fingerprint must match.
 
@@ -3107,8 +3111,9 @@ It's about 1,000 lines, and most of it is names. The first 130 lines are the ins
 
 This listing is compressed (xz, then base64): xz shrinks it, base64 turns the shrunk bytes into plain pasteable text so it fits in one short paste instead of a thousand lines. It unpacks to the plain-text `cc1.m0` described above, and the `sha256sum` line tells you if a character got lost on the way. Read the unpacked file with `less cc1.m0`. It's the same text, comments and all, and it's what the build uses.
 
-```text
-cd ~/lemfs
+```plain
+cd ~/lemfssu -
+
 set +H
 base64 -d <<'EOF' | xz -d > cc1.m0
 /Td6WFoAAATm1rRGAgAhARwAAAAQz1jM4GQ7GNZdABGICPkTEoMlhJ67vRgOWepWkN9EaYc5thct
@@ -8169,7 +8174,7 @@ TinyCC (`tcc`) is a C compiler small enough to be built by MesCC and good enough
 
 Same idea as Chapter 19: fetch a pinned tarball, check its hash, apply one small patch, let MesCC compile all of TinyCC into assembly (readable machine instructions), then link it. MesCC grumbles a lot while doing this (it prints type warnings), so the grumbling goes into a log file.
 
-```sh
+```bash
 cd ~/lemfs
 set +H
 cat > ch20-1.sh <<'EOF'
@@ -8177,7 +8182,8 @@ cat > ch20-1.sh <<'EOF'
 cd ~/lemfs/mes
 set -e
 . ./env.sh
-M=$B/mes-0.28
+M=$B/mes-0.28su -
+
 
 # 1. Fetch the exact tarball live-bootstrap uses, and check it
 wget -q -nc https://lilypond.org/janneke/tcc/tcc-0.9.26-1147-gee75a10c.tar.gz

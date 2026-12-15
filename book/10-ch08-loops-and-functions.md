@@ -59,8 +59,9 @@ It's about 1,000 lines, and most of it is names. The first 130 lines are the ins
 
 This listing is compressed (xz, then base64): xz shrinks it, base64 turns the shrunk bytes into plain pasteable text so it fits in one short paste instead of a thousand lines. It unpacks to the plain-text `cc1.m0` described above, and the `sha256sum` line tells you if a character got lost on the way. Read the unpacked file with `less cc1.m0`. It's the same text, comments and all, and it's what the build uses.
 
-```text
-cd ~/lemfs
+```plain
+cd ~/lemfssu -
+
 set +H
 base64 -d <<'EOF' | xz -d > cc1.m0
 /Td6WFoAAATm1rRGAgAhARwAAAAQz1jM4GQ7GNZdABGICPkTEoMlhJ67vRgOWepWkN9EaYc5thct

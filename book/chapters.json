@@ -1,0 +1,268 @@
+[
+  {
+    "order": 0,
+    "slug": "00-read-me-first",
+    "title": "Read Me First",
+    "kind": "front",
+    "file": "book/00-read-me-first.md"
+  },
+  {
+    "order": 1,
+    "slug": "01-part-0-introduction-to-linux",
+    "title": "Part 0: Introduction to Linux (Start Here If You Have Never Used It)",
+    "kind": "part",
+    "file": "book/01-part-0-introduction-to-linux.md"
+  },
+  {
+    "order": 2,
+    "slug": "02-part-1-a-bootstrap-environment",
+    "title": "Part 1: A Bootstrap Environment",
+    "kind": "part",
+    "file": "book/02-part-1-a-bootstrap-environment.md"
+  },
+  {
+    "order": 3,
+    "slug": "03-ch01-break-ground",
+    "title": "Chapter 1: Break Ground",
+    "kind": "chapter",
+    "file": "book/03-ch01-break-ground.md"
+  },
+  {
+    "order": 4,
+    "slug": "04-ch02-first-bytes",
+    "title": "Chapter 2: First Bytes",
+    "kind": "chapter",
+    "file": "book/04-ch02-first-bytes.md"
+  },
+  {
+    "order": 5,
+    "slug": "05-ch03-teach-the-machine-to-read-hex",
+    "title": "Chapter 3: Teach the Machine to Read Hex",
+    "kind": "chapter",
+    "file": "book/05-ch03-teach-the-machine-to-read-hex.md"
+  },
+  {
+    "order": 6,
+    "slug": "06-ch04-labels",
+    "title": "Chapter 4: Labels",
+    "kind": "chapter",
+    "file": "book/06-ch04-labels.md"
+  },
+  {
+    "order": 7,
+    "slug": "07-ch05-long-names",
+    "title": "Chapter 5: Long Names",
+    "kind": "chapter",
+    "file": "book/07-ch05-long-names.md"
+  },
+  {
+    "order": 8,
+    "slug": "08-ch06-names-for-bytes",
+    "title": "Chapter 6: Names for Bytes",
+    "kind": "chapter",
+    "file": "book/08-ch06-names-for-bytes.md"
+  },
+  {
+    "order": 9,
+    "slug": "09-ch07-a-first-compiler",
+    "title": "Chapter 7: A First Compiler",
+    "kind": "chapter",
+    "file": "book/09-ch07-a-first-compiler.md"
+  },
+  {
+    "order": 10,
+    "slug": "10-ch08-loops-and-functions",
+    "title": "Chapter 8: Loops and Functions",
+    "kind": "chapter",
+    "file": "book/10-ch08-loops-and-functions.md"
+  },
+  {
+    "order": 11,
+    "slug": "11-ch09-tools-in-c",
+    "title": "Chapter 9: Tools in C",
+    "kind": "chapter",
+    "file": "book/11-ch09-tools-in-c.md"
+  },
+  {
+    "order": 12,
+    "slug": "12-part-2-a-real-c-compiler",
+    "title": "Part 2: A Real C Compiler",
+    "kind": "part",
+    "file": "book/12-part-2-a-real-c-compiler.md"
+  },
+  {
+    "order": 13,
+    "slug": "13-ch10-reading-m2-planet",
+    "title": "Chapter 10: Reading M2-Planet",
+    "kind": "chapter",
+    "file": "book/13-ch10-reading-m2-planet.md"
+  },
+  {
+    "order": 14,
+    "slug": "14-ch11-assembly-with-numbers",
+    "title": "Chapter 11: Assembly With Numbers",
+    "kind": "chapter",
+    "file": "book/14-ch11-assembly-with-numbers.md"
+  },
+  {
+    "order": 15,
+    "slug": "15-ch12-c-with-types",
+    "title": "Chapter 12: C With Types",
+    "kind": "chapter",
+    "file": "book/15-ch12-c-with-types.md"
+  },
+  {
+    "order": 16,
+    "slug": "16-ch13-teaching-cc3-the-pile-s-dialect",
+    "title": "Chapter 13: Teaching cc3 the Pile's Dialect",
+    "kind": "chapter",
+    "file": "book/16-ch13-teaching-cc3-the-pile-s-dialect.md"
+  },
+  {
+    "order": 17,
+    "slug": "17-ch14-m2-planet-joins-the-crew",
+    "title": "Chapter 14: M2-Planet Joins the Crew",
+    "kind": "chapter",
+    "file": "book/17-ch14-m2-planet-joins-the-crew.md"
+  },
+  {
+    "order": 18,
+    "slug": "18-ch15-the-real-tools",
+    "title": "Chapter 15: The Real Tools",
+    "kind": "chapter",
+    "file": "book/18-ch15-the-real-tools.md"
+  },
+  {
+    "order": 19,
+    "slug": "19-part-3-mes-and-tinycc",
+    "title": "Part 3: Mes and TinyCC",
+    "kind": "part",
+    "file": "book/19-part-3-mes-and-tinycc.md"
+  },
+  {
+    "order": 20,
+    "slug": "20-ch16-the-version-dance",
+    "title": "Chapter 16: The Version Dance",
+    "kind": "chapter",
+    "file": "book/20-ch16-the-version-dance.md"
+  },
+  {
+    "order": 21,
+    "slug": "21-ch17-mes-m2-a-scheme-interpreter-in-disguise",
+    "title": "Chapter 17: mes-m2, a Scheme Interpreter in Disguise",
+    "kind": "chapter",
+    "file": "book/21-ch17-mes-m2-a-scheme-interpreter-in-disguise.md"
+  },
+  {
+    "order": 22,
+    "slug": "22-ch18-parser-tables-hand-made",
+    "title": "Chapter 18: Parser Tables, Hand-Made",
+    "kind": "chapter",
+    "file": "book/22-ch18-parser-tables-hand-made.md"
+  },
+  {
+    "order": 23,
+    "slug": "23-ch19-mescc-and-a-c-library-we-compiled-ourselves",
+    "title": "Chapter 19: MesCC, and a C Library We Compiled Ourselves",
+    "kind": "chapter",
+    "file": "book/23-ch19-mescc-and-a-c-library-we-compiled-ourselves.md"
+  },
+  {
+    "order": 24,
+    "slug": "24-ch20-tinycc-first-contact",
+    "title": "Chapter 20: TinyCC, First Contact (and Where the Rung Is Missing)",
+    "kind": "chapter",
+    "file": "book/24-ch20-tinycc-first-contact.md"
+  },
+  {
+    "order": 25,
+    "slug": "25-ch21-the-32-bit-detour-part-1-mes-in-x86",
+    "title": "Chapter 21: The 32-bit Detour, Part 1: Mes in x86",
+    "kind": "chapter",
+    "file": "book/25-ch21-the-32-bit-detour-part-1-mes-in-x86.md"
+  },
+  {
+    "order": 26,
+    "slug": "26-ch22-the-32-bit-detour-part-2-tinycc-three-generations",
+    "title": "Chapter 22: The 32-bit Detour, Part 2: TinyCC, Three Generations",
+    "kind": "chapter",
+    "file": "book/26-ch22-the-32-bit-detour-part-2-tinycc-three-generations.md"
+  },
+  {
+    "order": 27,
+    "slug": "27-ch23-a-newer-tinycc-and-our-first-fixed-point",
+    "title": "Chapter 23: A Newer TinyCC, and Our First Fixed Point",
+    "kind": "chapter",
+    "file": "book/27-ch23-a-newer-tinycc-and-our-first-fixed-point.md"
+  },
+  {
+    "order": 28,
+    "slug": "28-ch24-gnu-make-3-82",
+    "title": "Chapter 24: GNU make 3.82",
+    "kind": "chapter",
+    "file": "book/28-ch24-gnu-make-3-82.md"
+  },
+  {
+    "order": 29,
+    "slug": "29-ch25-the-small-tools-every-configure-expects",
+    "title": "Chapter 25: The Small Tools Every configure Expects",
+    "kind": "chapter",
+    "file": "book/29-ch25-the-small-tools-every-configure-expects.md"
+  },
+  {
+    "order": 30,
+    "slug": "30-ch26-patch-and-the-four-tools-together",
+    "title": "Chapter 26: patch, and the Four Tools Together",
+    "kind": "chapter",
+    "file": "book/30-ch26-patch-and-the-four-tools-together.md"
+  },
+  {
+    "order": 31,
+    "slug": "31-ch27-diff-cmp-and-grep",
+    "title": "Chapter 27: diff, cmp and grep",
+    "kind": "chapter",
+    "file": "book/31-ch27-diff-cmp-and-grep.md"
+  },
+  {
+    "order": 32,
+    "slug": "32-part-4-a-modern-toolchain",
+    "title": "Part 4: A Modern Toolchain",
+    "kind": "part",
+    "file": "book/32-part-4-a-modern-toolchain.md"
+  },
+  {
+    "order": 33,
+    "slug": "33-part-5-linux-userspace-and-booting-alone",
+    "title": "Part 5: Linux, Userspace and Booting Alone",
+    "kind": "part",
+    "file": "book/33-part-5-linux-userspace-and-booting-alone.md"
+  },
+  {
+    "order": 34,
+    "slug": "34-part-5a-a-kernel",
+    "title": "Part 5A: A Kernel",
+    "kind": "part",
+    "file": "book/34-part-5a-a-kernel.md"
+  },
+  {
+    "order": 35,
+    "slug": "35-part-5b-userspace",
+    "title": "Part 5B: Userspace",
+    "kind": "part",
+    "file": "book/35-part-5b-userspace.md"
+  },
+  {
+    "order": 36,
+    "slug": "36-part-5c-booting-alone",
+    "title": "Part 5C: Booting Alone",
+    "kind": "part",
+    "file": "book/36-part-5c-booting-alone.md"
+  },
+  {
+    "order": 37,
+    "slug": "37-roadmap-and-status",
+    "title": "Roadmap and Status",
+    "kind": "other",
+    "file": "book/37-roadmap-and-status.md"
+  }
+]

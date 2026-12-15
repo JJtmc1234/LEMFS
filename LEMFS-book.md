@@ -1,6 +1,6 @@
 # Linux Even More From Scratch (LEMFS)
 
-Dec 12, 2026 · @JJ\_tmc Multiversal
+*By JJ, Multiverse Enterprises. As of Dec 12, 2026.*
 
 **New to Windows, or coming from a Mac? Skip straight to §0.0** (Part 0, about halfway down the page under "Part 0: Introduction to Linux"). It is a 15-minute tour of Windows for someone who knows macOS. Everyone else can just keep reading.
 
@@ -115,11 +115,7 @@ LEMFS is built in rounds, and each round is built from the one before it. Every 
 - **Once a tool works, it builds the next tool.** The hex decoder generates the next stage. We never quietly swap in the host's compiler, assembler or linker for a stage we haven't built yet.
 - **Honest status.** The roadmap at the end of the book says what's written, what's tested and what's still a plan. A stage doesn't count until its bytes have run.
 
-# Part 1: A Bootstrap Environment
-
-Chapters 1 to 9. We start with an empty disk and a Debian guest, and finish with a tree whose every tool we typed ourselves: a hex decoder, an assembler with names, a macro layer, three small compilers, and a tool written in the C that the last of them understands. Part 2 uses that tree to build other people's software.
-
-## Part 0: Introduction to Linux (Start Here If You Have Never Used It)
+# Part 0: Introduction to Linux (Start Here If You Have Never Used It)
 
 If you can use Windows, you can do this part. By the end of it you will have a small, disposable Linux computer running inside a window on your Windows PC, and you will know enough about its text screen to follow the rest of the book. Nothing here can hurt your real computer: the Linux machine lives in a file, and deleting the file deletes the machine. Already comfortable with Linux and a terminal? Skip to Chapter 1.
 
@@ -467,6 +463,10 @@ Shut down once more and take another snapshot named `ready-for-chapter-1`. Then 
 | The terminal does nothing when you paste with Ctrl+V | Terminals use a different shortcut | Ctrl+Shift+V. |
 
 Still stuck? Take a photo or screenshot of the whole screen, note the section number, and ask whoever gave you this book, or post it in the LEMFS Discord.
+
+# Part 1: A Bootstrap Environment
+
+Chapters 1 to 9. We start with an empty disk and a Debian guest, and finish with a tree whose every tool we typed ourselves: a hex decoder, an assembler with names, a macro layer, three small compilers, and a tool written in the C that the last of them understands. Part 2 uses that tree to build other people's software.
 
 ## Chapter 1: Break Ground
 

@@ -4,6 +4,8 @@
 
 **New to Windows, or coming from a Mac? Skip straight to §0.0** (Part 0, about halfway down the page under "Part 0: Introduction to Linux"). It is a 15-minute tour of Windows for someone who knows macOS. Everyone else can just keep reading.
 
+## &#91;image\]
+
 ## Read Me First
 
 Linux From Scratch teaches you to build a whole system with the compiler your host already had. That's a lovely project, and it is a bit like baking bread from scratch in a store-bought oven. LEMFS asks the rude follow-up: where did the oven come from?
@@ -37,62 +39,7 @@ This is a workshop, not a manifesto. Every section is about five minutes of hand
 | `~/lemfs` | The work folder on the build host. Every listing starts by changing into it. |
 | The target disk | The blank disk that becomes LEMFS. You choose it once in Chapter 1; after that the book uses a variable. |
 
-**Preflight (30 seconds).** Run this once before Chapter 1. It only looks; it changes nothing except creating `~/lemfs`. A `FAIL` line means fix that first. A `WARN` line means something later may not work.
-
-```bash
-mkdir -p ~/lemfs && cd ~/lemfs
-set +H
-cat > ch0-preflight.sh <<'EOF'
-# ch0-preflight.sh: can this machine build LEMFS? Prints ok / WARN / FAIL per check.
-fail=0
-say() { printf '%-6s %s\n' "$1" "$2"; if [ "$1" = FAIL ]; then fail=1; fi; return 0; }
-
-# 1. Are you root, on 64-bit x86 Linux?
-[ "$(id -u)" = 0 ]          && say ok "running as root"            || say FAIL "not root (open a root shell: su - or sudo -i)"
-[ "$(uname -s)" = Linux ]   && say ok "Linux"                      || say FAIL "this is not Linux"
-[ "$(uname -m)" = x86_64 ]  && say ok "x86-64 CPU"                 || say FAIL "CPU is $(uname -m); LEMFS needs x86_64"
-
-# 2. Are the everyday tools here? (Chapter 1 installs the partitioning ones.)
-for t in wget git python3 sha256sum tar sed awk file; do
-  command -v $t >/dev/null && say ok "tool: $t" || say FAIL "missing tool: $t (section 1.1 installs these)"
-done
-
-# 3. Room to work: the book keeps its files in ~/lemfs
-mkdir -p ~/lemfs
-free_mb=$(df -Pm ~/lemfs | awk 'NR==2 {print $4}')
-[ "$free_mb" -ge 8000 ] && say ok "disk space: ${free_mb} MB free in ~/lemfs" \
-                        || say WARN "only ${free_mb} MB free in ~/lemfs; aim for 8000 or more"
-
-# 4. Can we reach the places the book downloads from?
-for u in https://github.com https://ftp.gnu.org https://lilypond.org; do
-  wget -q --spider -T 15 "$u" && say ok "network: $u" || say WARN "cannot reach $u (needed from Part 2 on)"
-done
-
-[ $fail = 0 ] && echo "Good to go." || echo "Fix the FAIL lines first."
-EOF
-sh ch0-preflight.sh
-```
-
-**How the listings work.**
-
-- Paste each listing as one block. Every one starts with `cd ~/lemfs`, so it does not matter where your shell was.
-- A listing writes a file such as `ch16-1.sh` and then runs it. The scripts start from a clean slate where they can, so if one fails you can fix the cause and simply run the same script again.
-- Never edit a listing by hand to "make it work". If a listing needs changing, the book publishes a new numbered one (`ch16-2.sh`) and says why.
-- The big builds write logs next to their output (for example `mes-m2.log`). When something fails, the last twenty lines of the log are the first place to look.
-
-**If a checkpoint does not match.**
-
-| What you see | What it usually means | What to do |
-| --- | --- | --- |
-| `sha256sum: FAILED` on a download | A broken or changed download | Delete that file and run the listing again. Do not continue past a failed hash. |
-| `command not found` for `kaem`, `M1`, `catm` or `M2-Planet` | A fresh shell that forgot the environment | `cd ~/lemfs/mes && . ./env.sh`, then retry. |
-| `Segmentation fault` while building Mes | The wrong M2-Planet version | Re-run the Chapter 16 listing, then Chapter 17. |
-| `Permission denied` | You are not root | Open a root shell (`su -` or `sudo -i`) and stay in it. |
-| `No space left on device` | Out of room in `~/lemfs` | Check `df -h ~/lemfs`, free some space, re-run the listing. |
-| `wget` fails or returns 403/404 | The network or a firewall in the way | Run the preflight again; try the URL in a browser. |
-| `cannot execute binary file` in Chapters 21 and 22 | Your kernel will not run 32-bit programs | Use a standard distribution kernel (they do), or skip the 32-bit chapters for now. |
-
-Still stuck? Send your friend (or the author) the section number and the last twenty lines of output. That is enough to find almost any problem here.
+**Preflight (30 seconds).** The check script lives at the end of §0.9, right after you have a root shell. If you are already on a Linux machine where you are root, jump there and run it before Chapter 1.
 
 **Prefer buttons?** There is an interactive companion page for this book: [LEMFS Companion](https://claude.ai/artifact/VbURqaoTQmQULbWoj9YVoi). It tracks which sections you have finished, checks your pasted output against the checkpoints, generates the setup commands for your distro, and builds a help request you can paste into the LEMFS Discord.
 
@@ -442,7 +389,64 @@ lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
 
 **Checkpoint:** two disks. One is about 40G, with partitions underneath it that have mountpoints such as `/` (that is Debian, usually named `sda`). The other is about 64G, with **no partitions and nothing in the MOUNTPOINTS column** (usually `sdb`). That empty one is the target disk, the one Chapter 1 is allowed to destroy. If your names differ, trust the sizes and the empty MOUNTPOINTS column, not the letters.
 
-Shut down once more and take another snapshot named `ready-for-chapter-1`. Then start the VM again, become root (`su -`), and run the preflight script from "Start here" at the top of this book. When it says `Good to go.`, you are ready. On a fresh Debian it is normal for a few FAIL lines to say that tools such as \`wget\` or \`git\` are missing: section 1.1 installs them. Any other FAIL, fix first.
+Shut down once more and take another snapshot named `ready-for-chapter-1`. Then start the VM again, become root (`su -`), and run the preflight script just below. When it says `Good to go.`, you are ready. On a fresh Debian it is normal for a few FAIL lines to say that tools such as \`wget\` or \`git\` are missing: section 1.1 installs them. Any other FAIL, fix first.
+
+**Preflight (30 seconds).** Run this once before Chapter 1. It only looks; it changes nothing except creating `~/lemfs`. A `FAIL` line means fix that first. A `WARN` line means something later may not work.
+
+```bash
+mkdir -p ~/lemfs && cd ~/lemfs
+set +H
+cat > ch0-preflight.sh <<'EOF'
+# ch0-preflight.sh: can this machine build LEMFS? Prints ok / WARN / FAIL per check.
+fail=0
+say() { printf '%-6s %s\n' "$1" "$2"; if [ "$1" = FAIL ]; then fail=1; fi; return 0; }
+
+# 1. Are you root, on 64-bit x86 Linux?
+[ "$(id -u)" = 0 ]          && say ok "running as root"            || say FAIL "not root (open a root shell: su - or sudo -i)"
+[ "$(uname -s)" = Linux ]   && say ok "Linux"                      || say FAIL "this is not Linux"
+[ "$(uname -m)" = x86_64 ]  && say ok "x86-64 CPU"                 || say FAIL "CPU is $(uname -m); LEMFS needs x86_64"
+
+# 2. Are the everyday tools here? (Chapter 1 installs the partitioning ones.)
+for t in wget git python3 sha256sum tar sed awk file; do
+  command -v $t >/dev/null && say ok "tool: $t" || say FAIL "missing tool: $t (section 1.1 installs these)"
+done
+
+# 3. Room to work: the book keeps its files in ~/lemfs
+mkdir -p ~/lemfs
+free_mb=$(df -Pm ~/lemfs | awk 'NR==2 {print $4}')
+[ "$free_mb" -ge 8000 ] && say ok "disk space: ${free_mb} MB free in ~/lemfs" \
+                        || say WARN "only ${free_mb} MB free in ~/lemfs; aim for 8000 or more"
+
+# 4. Can we reach the places the book downloads from?
+for u in https://github.com https://ftp.gnu.org https://lilypond.org; do
+  wget -q --spider -T 15 "$u" && say ok "network: $u" || say WARN "cannot reach $u (needed from Part 2 on)"
+done
+
+[ $fail = 0 ] && echo "Good to go." || echo "Fix the FAIL lines first."
+EOF
+sh ch0-preflight.sh
+```
+
+**How the listings work.**
+
+- Paste each listing as one block. Every one starts with `cd ~/lemfs`, so it does not matter where your shell was.
+- A listing writes a file such as `ch16-1.sh` and then runs it. The scripts start from a clean slate where they can, so if one fails you can fix the cause and simply run the same script again.
+- Never edit a listing by hand to "make it work". If a listing needs changing, the book publishes a new numbered one (`ch16-2.sh`) and says why.
+- The big builds write logs next to their output (for example `mes-m2.log`). When something fails, the last twenty lines of the log are the first place to look.
+
+**If a checkpoint does not match.**
+
+| What you see | What it usually means | What to do |
+| --- | --- | --- |
+| `sha256sum: FAILED` on a download | A broken or changed download | Delete that file and run the listing again. Do not continue past a failed hash. |
+| `command not found` for `kaem`, `M1`, `catm` or `M2-Planet` | A fresh shell that forgot the environment | `cd ~/lemfs/mes && . ./env.sh`, then retry. |
+| `Segmentation fault` while building Mes | The wrong M2-Planet version | Re-run the Chapter 16 listing, then Chapter 17. |
+| `Permission denied` | You are not root | Open a root shell (`su -` or `sudo -i`) and stay in it. |
+| `No space left on device` | Out of room in `~/lemfs` | Check `df -h ~/lemfs`, free some space, re-run the listing. |
+| `wget` fails or returns 403/404 | The network or a firewall in the way | Run the preflight again; try the URL in a browser. |
+| `cannot execute binary file` in Chapters 21 and 22 | Your kernel will not run 32-bit programs | Use a standard distribution kernel (they do), or skip the 32-bit chapters for now. |
+
+Still stuck? Send your friend (or the author) the section number and the last twenty lines of output. That is enough to find almost any problem here.
 
 **Pause and notice what you just did.** You downloaded an operating system, built a computer out of a file, installed Linux on it, learned to talk to it in text, and attached a blank disk to it, which is the same job a real builder does. If you never read another page, that was a real accomplishment. Take a break. When you come back, the pretend computer will be exactly where you left it.
 

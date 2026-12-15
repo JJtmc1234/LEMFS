@@ -305,14 +305,14 @@ The installer asks questions in this order. Answers that are not listed here, ta
 | Language, Location, Keyboard | Pick yours. |
 | Hostname | `lemfs-host` (it is only a name). |
 | Domain name | Leave it empty. |
-| **Root password** | **Set one, and remember it.** The book relies on a root shell. Write it down. |
+| Root password | **Set one, and remember it.** The book relies on a root shell. Write it down. |
 | Full name, username, password | Make an ordinary user for yourself. Use any name. |
 | Time zone | Pick yours. |
-| **Partition disks** | Choose **Guided - use entire disk**, the (only) 40 GB disk, **All files in one partition**, then **Finish partitioning and write changes to disk**, then **Yes**. This is safe: the only disk the installer can see is the VM's own empty one. |
+| Partition disks | Choose **Guided - use entire disk**, the only disk (40 GB), **All files in one partition**, then **Finish partitioning and write changes to disk**, then **Yes**. This is safe: the only disk the installer can see is the VM's own empty one. |
 | Scan extra installation media? | **No**. |
 | Package manager (mirror) | Pick **Yes**, choose your country and accept `deb.debian.org`. This lets Debian download updates. |
 | Popularity contest | Your choice. **No** is fine. |
-| **Software selection** | Tick **Debian desktop environment** and **Xfce** (light, simple, fast). Also tick **SSH server** and **standard system utilities**. Untick anything else heavy. GNOME or KDE are fine too if you have 16 GiB of RAM. |
+| Software selection | Tick **Debian desktop environment** and **Xfce** (light, simple, fast). Also tick **SSH server** and **standard system utilities**. Untick anything else heavy. GNOME or KDE are fine too if you have 16 GiB of RAM. |
 | Install the GRUB boot loader | **Yes**, and pick the only disk it offers, `/dev/sda`. |
 | Installation complete | Click **Continue**. The VM restarts. |
 

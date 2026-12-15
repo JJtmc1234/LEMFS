@@ -215,4 +215,4 @@ Small honesty list, so nobody is surprised later:
 
 **Next:** Chapter 28. Not written yet. Plan: `gawk`-class tools and a real shell, the last big piece before `configure` scripts can run.
 
-Chapters 16 to 27 are written; Chapter 28 is only a plan so far. Chapters 23 to 27 have been run in the author's sandbox but not yet on lemfs-host. The book is written the way the first two parts were: one stage at a time, each one run before the next is allowed to use it.
+Chapters 16 to 27 are written; Chapter 28 is only a plan so far, with a first sandbox result. gawk 3.1.8's own `configure` and `make` run under TinyCC with our `sed`, `grep` and `make` first on the path, and the binary handles fields, arrays and string functions. What does not work yet is printing numbers: Mes's C library has no floating-point formatting, and `printf "%d"` pads wrongly inside gawk. That needs a libc fix before the chapter can be written. Chapters 23 to 27 have been run in the author's sandbox but not yet on lemfs-host. The book is written the way the first two parts were: one stage at a time, each one run before the next is allowed to use it.

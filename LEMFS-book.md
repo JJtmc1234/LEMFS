@@ -74,6 +74,15 @@ If you can use Windows, you can do this part. By the end of it you will have a s
 - **A red error message is information, not a verdict.** Read the last line of it. It usually says what is wrong in plain words. §0.10 lists the usual ones.
 - **Take the snapshot, and take a break whenever you like.** §0.7 shows how to save the pretend computer's state, like a bookmark. After that, mistakes are cheap.
 
+**Have these ready before you start:**
+
+- **A pen and paper.** You will choose a password or two. Write them down and keep the paper somewhere safe. A forgotten password is the one thing here that costs real time.
+- **Your PC plugged into the wall,** not running on battery. Downloads and installs take a while.
+- **About 60 GB of free space** on your main drive (§0.2 shows you how to check) and **a steady internet connection.**
+- **A second screen, a tablet or a phone to read this book on** if you can. Then you never have to flip between the book and the window you are working in.
+- **Your phone, for photos.** If something looks wrong, photograph the whole screen. A picture is the best way to ask someone for help.
+- **A kind of patience.** Some steps are just a progress bar. That is normal. Make tea.
+
 *Status of this Part: written from VirtualBox's and Debian's own documentation and tested in pieces (the shell practice script was run; the VirtualBox and Debian installer screens were not clicked through by the author on Windows). If a screen looks different from the description, trust the screen and tell us what it said.*
 
 **What is supported.** This book builds for **64-bit Intel or AMD computers (x86-64)** and this part is written for **Windows 10 or 11**.
@@ -181,7 +190,7 @@ You do not have to decide now. Do §0.5 to §0.7, start the VM, and look at the 
 | You see | Meaning | What to do |
 | --- | --- | --- |
 | A small chip icon (not a turtle) | VirtualBox has the processor to itself | Nothing. Carry on. |
-| A **green turtle** | Windows hypervisor is on | Choose **A** or **B** below. |
+| A **green turtle** | Windows hypervisor is on | Choose **A**, **B** or **C** below. |
 
 **A. Without Hyper-V (recommended on Windows Home).** The builds are noticeably quicker. You give up the Windows features above while you work through the book, and you can turn them back on afterwards.
 
@@ -189,6 +198,8 @@ You do not have to decide now. Do §0.5 to §0.7, start the VM, and look at the 
 2. Untick **Hyper-V** (with all its sub-boxes), **Virtual Machine Platform**, **Windows Hypervisor Platform** and **Windows Sandbox**. Untick **Windows Subsystem for Linux** too, unless you actually use WSL2. Click **OK** and let Windows restart.
 3. If the turtle is still there after the restart, two more things can be holding on. In **Windows Security, Device security, Core isolation**, switch **Memory integrity** off. Then open **Command Prompt as administrator** (search for `cmd`, right-click, Run as administrator), type `bcdedit /set hypervisorlaunchtype off`, press Enter, and restart. To undo that later, run the same line with `auto` instead of `off`.
 4. Start the VM again. The turtle should be a chip.
+
+We have seen forum reports that unticking the boxes alone does not always fully switch it off, which is why step 3 exists. Your Windows may differ. If you get stuck, route C below always works.
 
 **B. Keep Hyper-V and use Hyper-V Manager (Windows 11 Pro, Enterprise or Education only).** If you have Windows 11 Pro, you do not have to fight the hypervisor at all. Hyper-V Manager is Microsoft's own VM program, it ships with Pro, and it runs on the Windows hypervisor directly, so there is no turtle and no mud. Windows Home does not have it, so on Home use route A. Honesty note: these steps come from Microsoft's documentation and were not clicked through on a real Windows machine for this book.
 
@@ -201,13 +212,11 @@ You do not have to decide now. Do §0.5 to §0.7, start the VM, and look at the 
 
 The Hyper-V window does not share the clipboard with Debian by default, so the copy-paste route from §0.9 (Firefox inside the VM, with this book open) is not optional on route B.
 
+**C. Keep Hyper-V on and stay with VirtualBox.** Use this if you rely on WSL2, Docker or similar. VirtualBox still runs the VM, only slower. Everything in this book still works. The early chapters are quick anyway. The slowest listing in Part 3 takes about five minutes on a fast machine with the turtle off, so expect it to take noticeably longer. Give the VM more time and do not close it because it looks frozen.
+
 **What about VMware?** VMware Workstation has the same problem as VirtualBox. With the Windows hypervisor on, it also runs through Windows' slower interface, so switching programs does not fix the turtle. Pick route A or route B instead.
 
-We have seen forum reports that unticking the boxes alone does not always fully switch it off, which is why step 3 exists. Your Windows may differ. If you get stuck, move on to B.
-
-**B. Keep Hyper-V on.** Use this if you rely on WSL2, Docker or similar. VirtualBox still runs the VM, only slower. Everything in this book still works. The early chapters are quick anyway. The slowest listing in Part 3 takes about five minutes on a fast machine with the turtle off, so expect it to take noticeably longer. Give the VM more time and do not close it because it looks frozen.
-
-**Checkpoint:** you know which of A or B you are on. **Next, §0.5:** get Debian.
+**Checkpoint:** you know which of A, B or C you are on. **Next, §0.5:** get Debian.
 
 ### 0.5 Download Debian (DVD-1) (15 min, mostly waiting)
 
@@ -9397,7 +9406,7 @@ Small honesty list, so nobody is surprised later:
 
 **Next:** Chapter 28. Not written yet. Plan: `gawk`-class tools and a real shell, the last big piece before `configure` scripts can run.
 
-Chapters 16 to 27 are written; Chapter 28 is only a plan so far. Chapters 23 to 27 have been run in the author's sandbox but not yet on lemfs-host. The book is written the way the first two parts were: one stage at a time, each one run before the next is allowed to use it.
+Chapters 16 to 27 are written; Chapter 28 is only a plan so far, with a first sandbox result. gawk 3.1.8's own `configure` and `make` run under TinyCC with our `sed`, `grep` and `make` first on the path, and the binary handles fields, arrays and string functions. What does not work yet is printing numbers: Mes's C library has no floating-point formatting, and `printf "%d"` pads wrongly inside gawk. That needs a libc fix before the chapter can be written. Chapters 23 to 27 have been run in the author's sandbox but not yet on lemfs-host. The book is written the way the first two parts were: one stage at a time, each one run before the next is allowed to use it.
 
 # Part 4: A Modern Toolchain
 

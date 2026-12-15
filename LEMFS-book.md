@@ -4,8 +4,6 @@
 
 **New to Windows, or coming from a Mac? Skip straight to §0.0** (Part 0, about halfway down the page under "Part 0: Introduction to Linux"). It is a 15-minute tour of Windows for someone who knows macOS. Everyone else can just keep reading.
 
-## &#91;image\]
-
 ## Read Me First
 
 Linux From Scratch teaches you to build a whole system with the compiler your host already had. That's a lovely project, and it is a bit like baking bread from scratch in a store-bought oven. LEMFS asks the rude follow-up: where did the oven come from?

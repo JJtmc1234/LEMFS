@@ -11,6 +11,7 @@ Writes, inside OUTPUT_DIR (default: the repo root):
 What "cleaned" means (nothing in a code block is ever touched):
   * the "date chip + mention chip" byline becomes a plain italic line
   * trailing spaces are removed and runs of blank lines collapse to one
+  * picture placeholders ("[image]") are dropped with a warning; the export has no pictures
   * a single "# Title" line stays at the top of the full book only
 """
 import json
@@ -20,6 +21,8 @@ import sys
 
 FENCE = re.compile(r"^\s{0,3}(```|~~~)")
 HEADING = re.compile(r"^(#{1,6}) +(.*?) *$")
+# The docs export cannot carry pictures: it leaves a line like "## &#91;image\\]".
+PLACEHOLDER = re.compile(r"^(#{1,6} +)?(&#91;|\[)image\\?\]\s*$")
 BYLINE = re.compile(r"^([A-Z][a-z]{2} \d{1,2}, \d{4}) · @.*$")
 
 
@@ -39,6 +42,9 @@ def clean(lines):
             continue
         if in_fence:
             out.append(line)
+            continue
+        if PLACEHOLDER.match(line):
+            print("warning: dropped an image placeholder (pictures are not in the export)")
             continue
         m = BYLINE.match(line)
         if m:

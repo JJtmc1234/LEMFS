@@ -77,13 +77,6 @@ Six clicks you should do once, right now, so Windows feels familiar:
 5. Press Ctrl+Shift+Esc to open Task Manager once, look at it, and close it. You will use it in §0.2.
 6. Press Alt+Tab with two windows open and watch it swap.
 
-**Your PC, in book terms.** The book was written with a PC like yours in mind: an AMD Ryzen 9 9950X (16 cores, 32 threads), 96 GB of RAM, an NVIDIA RTX 5070 Ti graphics card, an MSI MAG X870E Tomahawk WiFi motherboard and a 4 TB SSD. That is more computer than this book needs, which is good news: nothing here will feel slow or tight.
-
-- **The graphics card does nothing for us.** The Linux machine we make draws its screen in software. The RTX card stays free for games and video.
-- **Virtualization is called SVM Mode on AMD.** If §0.2's Task Manager check says Virtualization is Disabled, restart, tap **Delete** repeatedly as the MSI logo appears to open the BIOS, press **F7** for Advanced mode, then go to **OC**, then **CPU Features**, and set **SVM Mode** to **Enabled**. Press F10 to save and restart. (The author has not seen your exact board's BIOS screens. MSI's own instructions for its AMD boards put the setting under OC, then CPU Features. If your screen differs, search the menus for "SVM".)
-- **Memory and cores:** you can be generous in §0.6. The book suggests settings for ordinary PCs; the box there says what to use on a big one like this.
-- **Disk:** a 4 TB SSD means the 512 GiB virtual disk in Chapter 1 will not be a problem. The virtual disk is a file that only grows as it is used.
-
 ### 0.1 Words You Will Meet (5 min)
 
 | Word | What it means here |

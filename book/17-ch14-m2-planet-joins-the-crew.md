@@ -90,7 +90,7 @@ The old `hex2` knew the labels from our programs and nothing else, in a 64 KiB b
 
 One behaviour is copied from the real hex2 on purpose: when a label is defined twice, the later definition wins. M2libc's startup code and M2-Planet's own source both define `exit`; if we picked the first one, the program would still run, but it would not be the program the real tools build. (We learned this the hard way: with first-wins, the stage-two compiler in §14.6 behaved differently for a reason that looked like a linker bug and was not.)
 
-```sh
+```bash
 cd ~/lemfs
 set +H
 cat > hex2b.c <<'EOF'
@@ -109,7 +109,8 @@ cat > hex2b.c <<'EOF'
 // Two passes over the text: the first learns where every label is, the second writes bytes.
 
 char* inp;                                     // the whole input
-int inlen;
+int inlen;su -
+
 char* outp;                                    // the whole output
 int outlen;
 int ip;                                        // the address of the next byte, as the program will see it

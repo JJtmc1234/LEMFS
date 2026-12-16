@@ -40,6 +40,8 @@ Not sure which you have? In Windows, open **Settings, System, About** and look a
 
 **Used to a Mac, new to this Windows PC?** Read §0.0 first. It is a 15-minute tour of Windows for someone who knows macOS, written so you never have to guess what a button is called. Your Mac is not needed for anything in this book; you can leave it on the desk and keep this page open on it if that is comfier.
 
+**Two tracks.** The book offers two ways to make the pretend computer. The **Home track** uses VirtualBox and works on any Windows 10 or 11. The **Pro track** uses Hyper-V Manager, which comes with Windows 11 Pro, Enterprise and Education. §0.2a helps you choose, and the two tracks join up again at §0.7.
+
 ### 0.0 Coming From a Mac: Windows in 15 Minutes (15 min)
 
 The book runs on a Windows PC because it needs an ordinary Intel or AMD computer, and a Mac cannot be one. That is a fact about chips, not about you. Everything you already know about computers still works; Windows just names things differently. Here is the translation.
@@ -71,7 +73,7 @@ Five things that surprise people from a Mac:
 Six clicks you should do once, right now, so Windows feels familiar:
 
 1. Press the Windows key, type `settings`, press Enter.
-2. Click **System**, then **About**. Write down what **Edition** says (Home or Pro). We need it in §0.4.
+2. Click **System**, then **About**. Write down what **Edition** says (Home or Pro). We need it in §0.2a.
 3. In File Explorer: View, Show, tick **File name extensions**.
 4. Press Windows key + Shift + S, drag a box around anything, and paste it into Notepad's cousin: open **Paint** and press Ctrl+V. If a picture appears, you can screenshot an error for help, which is the most useful skill in this book.
 5. Press Ctrl+Shift+Esc to open Task Manager once, look at it, and close it. You will use it in §0.2.
@@ -107,9 +109,28 @@ You need:
 
 One more check, and it matters. VirtualBox needs your processor's virtualization feature switched on. In Windows, press **Ctrl+Shift+Esc** to open Task Manager, click the **Performance** tab, click **CPU**, and look at the bottom right for **Virtualization**. It should say **Enabled**. If it says **Disabled**, restart the PC, open its firmware settings (the key is usually shown at startup: Del, F2, F10 or Esc), find a setting called *Intel Virtualization Technology*, *VT-x*, *AMD-V* or *SVM Mode*, enable it, save, and reboot. If it says *A hypervisor has been detected* instead, that is a different thing, and the next section is about it.
 
-**Checkpoint:** Task Manager says your processor is x64 and shows `Virtualization: Enabled` (or the hypervisor line). **Next, §0.3:** install VirtualBox.
+**Checkpoint:** Task Manager says your processor is x64 and shows `Virtualization: Enabled` (or the hypervisor line). **Next, §0.2a:** pick your track.
 
-### 0.3 Install VirtualBox (10 min)
+### 0.2a Pick Your Track: Home or Pro (2 min)
+
+There are two ways to make the pretend computer, and you only do one. Both end in the same place: a Debian VM called `lemfs-host` with a 40 GB disk. From §0.7 on, the book is the same for both.
+
+|  | Home track | Pro track |
+| --- | --- | --- |
+| Program | VirtualBox, free from Oracle | Hyper-V Manager, built into Windows |
+| Works on | Windows 10 or 11, any edition | Windows 11 Pro, Enterprise or Education only. Windows Home does not have it. |
+| Speed | Full speed once Windows' own hypervisor is off. If it stays on, a green turtle appears and builds run slower. | Full speed. It uses the Windows hypervisor directly, so it works alongside WSL2 and Docker. |
+| Copy and paste between Windows and the VM | Possible, with an optional extra (Guest Additions) | Not set up. You copy inside the VM, with this book open in its Firefox. |
+| Boot mode (matters in Chapter 1) | BIOS | UEFI (Generation 2) |
+| Sections you do | §0.3, §0.4, §0.5, §0.6, §0.7 | §0.5, §0.6p, §0.7 |
+
+Not sure? The **Edition** you wrote down in §0.0 decides the first half: **Home** means the Home track. On **Pro**, take the Home track if you want the more detailed instructions, or the Pro track if you use WSL2 or Docker and do not want to switch them off.
+
+**Checkpoint:** you know your track. **Next:** Home track, §0.3. Pro track, skip ahead to §0.5.
+
+### 0.3 Home Track: Install VirtualBox (10 min)
+
+*Home track. On the Pro track? Skip to §0.5.*
 
 1. Open a browser and go to `virtualbox.org`, then click **Downloads**.
 2. Click **Windows hosts**. At the time of writing the current version was 7.2.22 and the file was named like `VirtualBox-7.2.22-175245-Win.exe`. Yours may be newer, which is fine.
@@ -120,7 +141,7 @@ One more check, and it matters. VirtualBox needs your processor's virtualization
 
 **Checkpoint:** a window called **Oracle VirtualBox Manager** (or just VirtualBox) is open and says "Welcome to VirtualBox!". **Next, §0.4:** one possible snag.
 
-### 0.4 The Hyper-V Question (5 min, and only if it applies)
+### 0.4 Home Track: The Hyper-V Question (5 min, and only if it applies)
 
 Windows has its own virtualization engine, called the **Windows hypervisor**. A few Windows features switch it on: Hyper-V, Virtual Machine Platform, Windows Hypervisor Platform, Windows Sandbox, WSL2 (Windows Subsystem for Linux) and the *Memory Integrity* security feature in Windows 11. When any of those is on, Windows owns the processor's virtualization feature, and VirtualBox has to run through Windows instead. It still works, but VirtualBox shows a small **green turtle** icon in the bottom right of the VM window, and it is the VM equivalent of walking through mud.
 
@@ -129,7 +150,7 @@ You do not have to decide now. Do §0.5 to §0.7, start the VM, and look at the 
 | You see | Meaning | What to do |
 | --- | --- | --- |
 | A small chip icon (not a turtle) | VirtualBox has the processor to itself | Nothing. Carry on. |
-| A **green turtle** | Windows hypervisor is on | Choose **A**, **B** or **C** below. |
+| A **green turtle** | Windows hypervisor is on | Choose **A or B** below. |
 
 **A. Without Hyper-V (recommended on Windows Home).** The builds are noticeably quicker. You give up the Windows features above while you work through the book, and you can turn them back on afterwards.
 
@@ -138,24 +159,13 @@ You do not have to decide now. Do §0.5 to §0.7, start the VM, and look at the 
 3. If the turtle is still there after the restart, two more things can be holding on. In **Windows Security, Device security, Core isolation**, switch **Memory integrity** off. Then open **Command Prompt as administrator** (search for `cmd`, right-click, Run as administrator), type `bcdedit /set hypervisorlaunchtype off`, press Enter, and restart. To undo that later, run the same line with `auto` instead of `off`.
 4. Start the VM again. The turtle should be a chip.
 
-We have seen forum reports that unticking the boxes alone does not always fully switch it off, which is why step 3 exists. Your Windows may differ. If you get stuck, route C below always works.
+We have seen forum reports that unticking the boxes alone does not always fully switch it off, which is why step 3 exists. Your Windows may differ. If you get stuck, route B below always works.
 
-**B. Keep Hyper-V and use Hyper-V Manager (Windows 11 Pro, Enterprise or Education only).** If you have Windows 11 Pro, you do not have to fight the hypervisor at all. Hyper-V Manager is Microsoft's own VM program, it ships with Pro, and it runs on the Windows hypervisor directly, so there is no turtle and no mud. Windows Home does not have it, so on Home use route A. Honesty note: these steps come from Microsoft's documentation and were not clicked through on a real Windows machine for this book.
+**B. Keep Hyper-V on and stay with VirtualBox.** Use this if you rely on WSL2, Docker or similar. VirtualBox still runs the VM, only slower. Everything in this book still works. The early chapters are quick anyway. The slowest listing in Part 3 takes about five minutes on a fast machine with the turtle off, so expect it to take noticeably longer. Give the VM more time and do not close it because it looks frozen.
 
-1. Press **Win+R**, type `optionalfeatures`, press Enter. Tick **Hyper-V** (with all its sub-boxes), click **OK**, and let Windows restart.
-2. Press the Windows key, type `Hyper-V Manager`, and open it. Click your computer's name on the left.
-3. In the right-hand **Actions** pane, click **New**, then **Virtual Machine**. The wizard asks, in this order: **Name** `lemfs-host`; **Generation 2**; **Startup memory** `8192` MB (or `4096` if your PC has 8 GB total); **Networking** Default Switch; **Virtual hard disk** create one, `40` GB; **Installation options** Image file (.iso), pointed at the Debian DVD-1 file from §0.5. Click **Finish**.
-4. Do not start it yet. Right-click `lemfs-host`, choose **Settings**. Under **Security**, **untick Enable Secure Boot**. Under **Processor**, set **Number of virtual processors** to `4`. Click **OK**.
-5. Double-click `lemfs-host` to open its window, click **Start**, and continue at §0.7. Two differences: the VM boots with UEFI, so the installer never asks where to put GRUB (it just does it), and Hyper-V calls snapshots **Checkpoints** (right-click the VM, **Checkpoint**).
-6. For the 64 GB target disk in §0.9: shut the VM down, open its **Settings**, click **SCSI Controller**, **Hard Drive**, **Add**, then **New**, pick **Dynamically expanding**, name it `lemfs-target`, size `64` GB. Start the VM again. Expect `sda` at about 40G and `sdb` at about 64G, same as everywhere else.
+**What about VMware?** VMware Workstation has the same problem as VirtualBox. With the Windows hypervisor on, it also runs through Windows' slower interface, so switching programs does not fix the turtle. Pick route A, or use the Pro track (§0.6p) instead.
 
-The Hyper-V window does not share the clipboard with Debian by default, so the copy-paste route from §0.9 (Firefox inside the VM, with this book open) is not optional on route B.
-
-**C. Keep Hyper-V on and stay with VirtualBox.** Use this if you rely on WSL2, Docker or similar. VirtualBox still runs the VM, only slower. Everything in this book still works. The early chapters are quick anyway. The slowest listing in Part 3 takes about five minutes on a fast machine with the turtle off, so expect it to take noticeably longer. Give the VM more time and do not close it because it looks frozen.
-
-**What about VMware?** VMware Workstation has the same problem as VirtualBox. With the Windows hypervisor on, it also runs through Windows' slower interface, so switching programs does not fix the turtle. Pick route A or route B instead.
-
-**Checkpoint:** you know which of A, B or C you are on. **Next, §0.5:** get Debian.
+**Checkpoint:** you know which of A or B you are on. **Next, §0.5:** get Debian.
 
 ### 0.5 Download Debian (DVD-1) (15 min, mostly waiting)
 
@@ -167,9 +177,9 @@ Debian comes on a set of installer discs. **DVD-1** is the first one: about 4 GB
 
 Optional but good practice, to check the download is not corrupted: in the same folder on the mirror there is a small file named `SHA256SUMS`. Open it and find the line for your ISO. Then in Windows, open **Command Prompt**, go to your Downloads folder with `cd %USERPROFILE%\Downloads`, and run `certutil -hashfile debian-13.x.x-amd64-DVD-1.iso SHA256` (use your real file name). The long string of letters and digits it prints must match the one on that line.
 
-**Checkpoint:** you have a file named `debian-13...-amd64-DVD-1.iso` of about 4 GB. **Next, §0.6:** build the VM.
+**Checkpoint:** you have a file named `debian-13...-amd64-DVD-1.iso` of about 4 GB. **Next, §0.6 (Home) or §0.6p (Pro):** build the VM.
 
-### 0.6 Make the Virtual Machine (10 min)
+### 0.6 Home Track: Make the Virtual Machine in VirtualBox (10 min)
 
 1. In VirtualBox, click **New**.
 2. **Name:** `lemfs-host`. Leave **Folder** alone. For **ISO Image**, click the dropdown, choose **Other**, and pick your Debian ISO. VirtualBox fills in Type: Linux and Version: Debian (64-bit).
@@ -183,9 +193,26 @@ One more setting makes the screen less fiddly. Select your new VM, click **Setti
 
 **Checkpoint:** `lemfs-host` is in the list on the left, with "Powered Off" under its name. **Next, §0.7:** install Debian into it.
 
+### 0.6p Pro Track: Make the Virtual Machine in Hyper-V Manager (15 min)
+
+*Pro track only. Home track: skip to §0.7.* This is for Windows 11 Pro, Enterprise or Education. Hyper-V Manager is Microsoft's own VM program. It ships with those editions and runs on the Windows hypervisor directly, so there is no turtle, and it is happy next to WSL2 and Docker. Windows Home does not have it; use the Home track there. Do §0.5 first, because the wizard below asks for the Debian file. Honesty note: these steps come from Microsoft's documentation and were not clicked through on a real Windows machine for this book.
+
+1. Press **Win+R**, type `optionalfeatures`, press Enter. Tick **Hyper-V** (with all its sub-boxes), click **OK**, and let Windows restart.
+2. Press the Windows key, type `Hyper-V Manager`, and open it. Click your computer's name on the left.
+3. In the right-hand **Actions** pane, click **New**, then **Virtual Machine**. The wizard asks, in this order: **Name** `lemfs-host`; **Generation 2**; **Startup memory** `8192` MB (or `4096` if your PC has 8 GB total); **Networking** Default Switch; **Virtual hard disk** create one, `40` GB; **Installation options** Image file (.iso), pointed at the Debian DVD-1 file from §0.5. Click **Finish**.
+4. Do not start it yet. Right-click `lemfs-host`, choose **Settings**. Under **Security**, **untick Enable Secure Boot**. Under **Processor**, set **Number of virtual processors** to `4`. Click **OK**.
+5. Double-click `lemfs-host` to open its window, click **Start**, and continue at §0.7. Two differences: the VM boots with UEFI, so the installer never asks where to put GRUB (it just does it), and Hyper-V calls snapshots **Checkpoints** (right-click the VM, **Checkpoint**).
+6. Later, when §0.9 says to add the second disk, do this instead of its VirtualBox clicks. Shut the VM down, open its **Settings**, click **SCSI Controller**, **Hard Drive**, **Add**, then **New**, pick **Dynamically expanding**, name it `lemfs-target`, size `64` GB. Start the VM again. Expect `sda` at about 40G and `sdb` at about 64G, same as everywhere else.
+
+The Hyper-V window does not share the clipboard with Debian by default, so the copy-paste route from §0.9 (Firefox inside the VM, with this book open) is not optional on route B.
+
+**Checkpoint:** `lemfs-host` is listed in Hyper-V Manager with its state shown as **Off**, and its Settings show Secure Boot unticked. **Next, §0.7:** install Debian into it.
+
 ### 0.7 Install Debian (30 min)
 
 Select `lemfs-host` and click **Start**. A new window opens with a boot menu. Click inside it once so it captures the mouse, and press Enter on **Graphical install** (or **Install**; both do the same thing). If the mouse is stuck inside the VM, press the **right Ctrl key** to release it.
+
+**Pro track:** in Hyper-V Manager, double-click `lemfs-host` to open its window, then click **Start** and click inside the window. The boot menu is the same. To get the mouse back out of the window, press **Ctrl+Alt+Left Arrow**. Because the Pro VM boots with UEFI, you will not see the "Install the GRUB boot loader" question in the table below; the installer does that step by itself.
 
 The installer asks questions in this order. Answers that are not listed here, take the default.
 
@@ -210,6 +237,8 @@ The install takes a while. It is normal for the progress bar to sit still for mi
 You should arrive at a login screen. Log in with your **ordinary user** name and password, not root.
 
 **Take a snapshot now.** A *snapshot* is a save point for the whole VM. In the VirtualBox window, shut the VM down from inside (the power button in the Linux menu), then select `lemfs-host`, click **Snapshots** (next to Details), then **Take**, and name it `fresh-debian`. If you ever wreck the VM while learning, you can go back to this exact moment in about a minute.
+
+**Pro track:** Hyper-V calls snapshots *Checkpoints*. Shut the VM down from inside, then in Hyper-V Manager right-click `lemfs-host`, choose **Checkpoint**, then right-click the new entry in the **Checkpoints** box, choose **Rename**, and call it `fresh-debian`.
 
 **Checkpoint:** you are looking at a Debian desktop, logged in as your ordinary user, and you have a snapshot called `fresh-debian`. **Next, §0.8:** get a terminal and learn to talk to it.
 
@@ -323,6 +352,8 @@ It asks for the root password (typing shows nothing, not even dots; that is norm
 
 **Add the second disk.** Chapter 1 destroys one disk on purpose, so it needs a spare to destroy. We add it only now, so the Debian installer never had two disks to confuse.
 
+**Pro track:** skip the VirtualBox clicks and the Guest Additions option in this section. Add the 64 GB disk with the last step of §0.6p instead, copy and paste inside the VM (option 1), and make your second save point a Hyper-V Checkpoint named `ready-for-chapter-1`.
+
 1. Shut the VM down: in the terminal (as root) type `poweroff`. Wait until its window closes.
 2. In VirtualBox, select `lemfs-host`, click **Settings**, then **Storage**.
 3. Next to **Controller: SATA**, click the little **Adds hard disk** icon (a disk with a plus), then **Create**.
@@ -411,5 +442,7 @@ Still stuck? Send your friend (or the author) the section number and the last tw
 | You typed the root password wrong, or forgot it | The classic | Restore the `fresh-debian` snapshot from 0.7 and repeat 0.8 and 0.9. That is what the snapshot is for. |
 | You broke something while learning | It happens | Restore the most recent snapshot. A snapshot is a save point for the whole VM. |
 | The terminal does nothing when you paste with Ctrl+V | Terminals use a different shortcut | Ctrl+Shift+V. |
+| Pro track: Hyper-V says the image's hash or certificate is not allowed, and the VM will not boot | Secure Boot is still on | Shut the VM down, open its Settings, click Security and untick Enable Secure Boot (§0.6p). |
+| Pro track: there is no Hyper-V Manager in the Start menu | Windows Home, or the Hyper-V feature is not switched on | On Windows Home, use the Home track. Otherwise tick Hyper-V in optionalfeatures (§0.6p, step 1) and restart. |
 
 Still stuck? Take a photo or screenshot of the whole screen, note the section number, and ask whoever gave you this book, or post it in the LEMFS Discord.

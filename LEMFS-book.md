@@ -1170,6 +1170,21 @@ You should also see `lost+found`. ext4 creates it for `fsck` (the filesystem rep
 
 Chapter 1 left you with a perfectly good tree and nothing living in it. This chapter fixes that. By the end you'll have a program that exits with status 42, with no compiler, assembler or linker anywhere in its family tree. You don't type the bytes one at a time. They live in a hex file with comments next to them, and a small Bash function turns that file into the executable.
 
+**Coming back after a break?** From here on, every chapter assumes three things: you are root, you are in `~/lemfs`, and the target disk is mounted on `/mnt/lemfs`. A reboot undoes the mount, and a new terminal undoes the rest. If you are not sure, become root with `su -`, then paste this. It is safe to run any time, and it only mounts what is not mounted yet:
+
+```bash
+cd ~/lemfs && . ./env.sh
+# Mount the target disk if it is not mounted yet. Safe to run twice.
+mountpoint -q $LEMFS || { mkdir -p $LEMFS; mount /dev/disk/by-label/lemfsroot $LEMFS; }
+if [ "$LEMFS_MODE" = uefi ]; then
+  mkdir -p $LEMFS/boot/efi
+  mountpoint -q $LEMFS/boot/efi || mount /dev/disk/by-label/LEMFSESP $LEMFS/boot/efi
+fi
+findmnt -R $LEMFS
+```
+
+It ends by listing what is mounted. You should see `/mnt/lemfs` (and `/mnt/lemfs/boot/efi` on UEFI). If your target is a loop file rather than a real disk, re-attach it first with the `losetup` line from §1.2.
+
 ### §2.1 Twelve Bytes and a Header
 
 The program does one thing: it exits with status 42 (a number a program hands back to whoever ran it; 0 means success). (Yes, that's the answer. We checked.) Linux wants a little metadata before it will load a file like this (the format is called ELF), so the file has three parts:
@@ -1214,7 +1229,7 @@ EOF
 . ./seed.sh
 ```
 
-Run that in a bash shell. Debian's `sh` is dash, and dash's `printf` doesn't understand `\x` escapes.
+Run that in a bash shell. Debian's `sh` is dash, and dash's `printf` doesn't understand `\x` escapes. (Closed the terminal since you pasted it? Paste the “Coming back” box at the top of this chapter, then run \`. ./seed.sh\` again to bring the function back.)
 
 #### Write the program
 
@@ -1336,6 +1351,7 @@ The register plan is simple. `rsp` points at a 16-byte scratch area that we rese
 The jump distances are counted by hand from the byte offsets in the comments. A short jump encodes the distance from the end of the jump instruction to its target. For example, at offset 26 the `jle done` ends at offset 28, and `done` is at offset 129, so the distance is 101, which is `0x65`. Backward jumps are negative, and `0xd3` means -45. Yes, this is the tedious part. It's also why Chapter 4 exists.
 
 ```bash
+cd ~/lemfs
 cat > hex0.hex0 <<'EOF'
 # ELF header (64 bytes)
 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00

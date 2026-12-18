@@ -30,6 +30,7 @@ The register plan is simple. `rsp` points at a 16-byte scratch area that we rese
 The jump distances are counted by hand from the byte offsets in the comments. A short jump encodes the distance from the end of the jump instruction to its target. For example, at offset 26 the `jle done` ends at offset 28, and `done` is at offset 129, so the distance is 101, which is `0x65`. Backward jumps are negative, and `0xd3` means -45. Yes, this is the tedious part. It's also why Chapter 4 exists.
 
 ```bash
+cd ~/lemfs
 cat > hex0.hex0 <<'EOF'
 # ELF header (64 bytes)
 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00

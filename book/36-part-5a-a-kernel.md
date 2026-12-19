@@ -1,8 +1,8 @@
 ---
 title: "Part 5A: A Kernel"
-slug: 35-part-5a-a-kernel
+slug: 36-part-5a-a-kernel
 kind: part
-order: 35
+order: 36
 part: 5
 ---
 

@@ -241,6 +241,4 @@ Honesty list:
 - **Still the 32-bit route.** The 64-bit `tcc-mes` crash from Chapter 20 is unsolved.
 - Tested in the author’s sandbox, not yet on lemfs-host.
 
-**Next:** Chapter 29. Not written yet. Plan: a real shell (bash 2.05b, built by TinyCC), then the make/gcc ladder of Part 4.
-
-Chapters 16 to 28 are written; Chapter 29 (a real shell) is next. Chapter 28 builds gawk 3.1.8 and, on the way, replaces Mes's broken printf, strtod and math library and teaches TinyCC to read decimal numbers. Chapters 23 to 28 have been run in the author's sandbox but not yet on lemfs-host. The book is written the way the first two parts were: one stage at a time, each one run before the next is allowed to use it.
+**Next:** Chapter 29: a real shell, bash 2.05b, built by TinyCC.

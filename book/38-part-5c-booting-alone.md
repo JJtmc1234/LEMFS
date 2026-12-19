@@ -1,8 +1,8 @@
 ---
 title: "Part 5C: Booting Alone"
-slug: 37-part-5c-booting-alone
+slug: 38-part-5c-booting-alone
 kind: part
-order: 37
+order: 38
 part: 5
 ---
 

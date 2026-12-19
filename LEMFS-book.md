@@ -167,6 +167,8 @@ One more check, and it matters. VirtualBox needs your processor's virtualization
 
 ### 0.2a Pick Your Track: Home or Pro (2 min)
 
+**Windows 10 Home?** Take the **Home track** (VirtualBox). Hyper-V Manager does not exist on Home, on Windows 10 or 11, so there is nothing to choose. Everything in §0.3 to §0.10 works the same on Windows 10. The only differences are cosmetic: Settings looks a little different, and the Start menu is on the left. One real catch: Windows 10 stopped getting free security updates in October 2025. It still runs the book fine, but it should not be doing banking on the open internet forever. Part 0 will not make that better or worse.
+
 There are two ways to make the pretend computer, and you only do one. Both end in the same place: a Debian VM called `lemfs-host` with a 40 GB disk. From §0.7 on, the book is the same for both.
 
 |  | Home track | Pro track |

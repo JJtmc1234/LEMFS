@@ -165,6 +165,4 @@ The `(1)` after `2.05b.0` is bash’s build counter and may differ. The `x86_64`
 - **Only the host’s `sh` ran `configure` for bash itself.** That was the last time. From here on, `configure` scripts run under our own bash.
 - Tested in the author’s sandbox, not yet on lemfs-host.
 
-**Next:** Chapter 30. Not written yet. Plan: the small utilities (`find`, `xargs`, `cat`-class tools, `install`, `ln`, `chmod`) and then `coreutils`, so that `make install` has something to install with.
-
-Chapters 16 to 29 are written; Chapter 30 (small utilities and coreutils) is next. Chapter 29 builds bash 2.05b. Chapter 28 builds gawk 3.1.8 and, on the way, replaces Mes's broken printf, strtod and math library and teaches TinyCC to read decimal numbers. Chapters 23 to 29 have been run in the author's sandbox but not yet on lemfs-host. The book is written the way the first two parts were: one stage at a time, each one run before the next is allowed to use it.
+**Next:** Chapter 30: coreutils 5.0, and a C library that knows what day it is.

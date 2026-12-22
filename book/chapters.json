@@ -239,44 +239,51 @@
   },
   {
     "order": 34,
-    "slug": "34-part-4-a-modern-toolchain",
-    "title": "Part 4: A Modern Toolchain",
-    "kind": "part",
-    "file": "book/34-part-4-a-modern-toolchain.md"
+    "slug": "34-ch30-coreutils-and-a-libc-that-knows-the-date",
+    "title": "Chapter 30: coreutils, and a Libc That Knows the Date",
+    "kind": "chapter",
+    "file": "book/34-ch30-coreutils-and-a-libc-that-knows-the-date.md"
   },
   {
     "order": 35,
-    "slug": "35-part-5-linux-userspace-and-booting-alone",
-    "title": "Part 5: Linux, Userspace and Booting Alone",
+    "slug": "35-part-4-a-modern-toolchain",
+    "title": "Part 4: A Modern Toolchain",
     "kind": "part",
-    "file": "book/35-part-5-linux-userspace-and-booting-alone.md"
+    "file": "book/35-part-4-a-modern-toolchain.md"
   },
   {
     "order": 36,
-    "slug": "36-part-5a-a-kernel",
-    "title": "Part 5A: A Kernel",
+    "slug": "36-part-5-linux-userspace-and-booting-alone",
+    "title": "Part 5: Linux, Userspace and Booting Alone",
     "kind": "part",
-    "file": "book/36-part-5a-a-kernel.md"
+    "file": "book/36-part-5-linux-userspace-and-booting-alone.md"
   },
   {
     "order": 37,
-    "slug": "37-part-5b-userspace",
-    "title": "Part 5B: Userspace",
+    "slug": "37-part-5a-a-kernel",
+    "title": "Part 5A: A Kernel",
     "kind": "part",
-    "file": "book/37-part-5b-userspace.md"
+    "file": "book/37-part-5a-a-kernel.md"
   },
   {
     "order": 38,
-    "slug": "38-part-5c-booting-alone",
-    "title": "Part 5C: Booting Alone",
+    "slug": "38-part-5b-userspace",
+    "title": "Part 5B: Userspace",
     "kind": "part",
-    "file": "book/38-part-5c-booting-alone.md"
+    "file": "book/38-part-5b-userspace.md"
   },
   {
     "order": 39,
-    "slug": "39-roadmap-and-status",
+    "slug": "39-part-5c-booting-alone",
+    "title": "Part 5C: Booting Alone",
+    "kind": "part",
+    "file": "book/39-part-5c-booting-alone.md"
+  },
+  {
+    "order": 40,
+    "slug": "40-roadmap-and-status",
     "title": "Roadmap and Status",
     "kind": "other",
-    "file": "book/39-roadmap-and-status.md"
+    "file": "book/40-roadmap-and-status.md"
   }
 ]

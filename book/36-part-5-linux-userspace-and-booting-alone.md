@@ -1,8 +1,8 @@
 ---
 title: "Part 5: Linux, Userspace and Booting Alone"
-slug: 35-part-5-linux-userspace-and-booting-alone
+slug: 36-part-5-linux-userspace-and-booting-alone
 kind: part
-order: 35
+order: 36
 part: 5
 ---
 

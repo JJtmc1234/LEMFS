@@ -121,3 +121,99 @@ char *ctime (const time_t *t)
 {
   return asctime (localtime (t));
 }
+
+/* strftime: the conversions people actually use, in the C locale and UTC.
+ * Anything else is copied through unchanged, so a typo shows up in the output
+ * instead of vanishing. */
+static const char *lf_day_names[] = { "Sunday", "Monday", "Tuesday", "Wednesday",
+                                      "Thursday", "Friday", "Saturday" };
+static const char *lf_month_names[] = { "January", "February", "March", "April",
+                                        "May", "June", "July", "August",
+                                        "September", "October", "November", "December" };
+
+/* Append src to out at position *n, never writing past max. Returns 0 when full. */
+static int lf_put (char *out, size_t max, size_t *n, const char *src)
+{
+  while (*src) {
+    if (*n + 1 >= max)
+      return 0;
+    out[(*n)++] = *src++;
+  }
+  return 1;
+}
+
+size_t strftime (char *out, size_t max, const char *fmt, const struct tm *tm)
+{
+  size_t n = 0;
+  char tmp[64];
+  const char *s;
+  int ok = 1;
+  if (max == 0)
+    return 0;
+  for (; *fmt && ok; fmt++) {
+    if (*fmt != '%') {
+      tmp[0] = *fmt;
+      tmp[1] = 0;
+      ok = lf_put (out, max, &n, tmp);
+      continue;
+    }
+    fmt++;
+    while (*fmt == '-' || *fmt == '_' || *fmt == '0' || *fmt == '^' || *fmt == '#')
+      fmt++;                                       /* flags: accepted, ignored */
+    if (*fmt == 'E' || *fmt == 'O')
+      fmt++;                                       /* modifiers: ignored */
+    s = tmp;
+    switch (*fmt) {
+    case 'a': s = tm->tm_wday >= 0 && tm->tm_wday < 7 ? lf_day_names[tm->tm_wday] : "?";
+              sprintf (tmp, "%.3s", s); s = tmp; break;
+    case 'A': s = tm->tm_wday >= 0 && tm->tm_wday < 7 ? lf_day_names[tm->tm_wday] : "?"; break;
+    case 'b': case 'h':
+              s = tm->tm_mon >= 0 && tm->tm_mon < 12 ? lf_month_names[tm->tm_mon] : "?";
+              sprintf (tmp, "%.3s", s); s = tmp; break;
+    case 'B': s = tm->tm_mon >= 0 && tm->tm_mon < 12 ? lf_month_names[tm->tm_mon] : "?"; break;
+    case 'C': sprintf (tmp, "%02d", (tm->tm_year + 1900) / 100); break;
+    case 'd': sprintf (tmp, "%02d", tm->tm_mday); break;
+    case 'e': sprintf (tmp, "%2d", tm->tm_mday); break;
+    case 'H': sprintf (tmp, "%02d", tm->tm_hour); break;
+    case 'k': sprintf (tmp, "%2d", tm->tm_hour); break;
+    case 'I': sprintf (tmp, "%02d", tm->tm_hour % 12 ? tm->tm_hour % 12 : 12); break;
+    case 'l': sprintf (tmp, "%2d", tm->tm_hour % 12 ? tm->tm_hour % 12 : 12); break;
+    case 'j': sprintf (tmp, "%03d", tm->tm_yday + 1); break;
+    case 'm': sprintf (tmp, "%02d", tm->tm_mon + 1); break;
+    case 'M': sprintf (tmp, "%02d", tm->tm_min); break;
+    case 'n': strcpy (tmp, "\n"); break;
+    case 'p': s = tm->tm_hour < 12 ? "AM" : "PM"; break;
+    case 'P': s = tm->tm_hour < 12 ? "am" : "pm"; break;
+    case 'S': sprintf (tmp, "%02d", tm->tm_sec); break;
+    case 's': { struct tm c = *tm; sprintf (tmp, "%ld", (long) timegm (&c)); } break;
+    case 't': strcpy (tmp, "\t"); break;
+    case 'u': sprintf (tmp, "%d", tm->tm_wday ? tm->tm_wday : 7); break;
+    case 'w': sprintf (tmp, "%d", tm->tm_wday); break;
+    case 'y': sprintf (tmp, "%02d", (tm->tm_year + 1900) % 100); break;
+    case 'Y': sprintf (tmp, "%d", tm->tm_year + 1900); break;
+    case 'z': strcpy (tmp, "+0000"); break;
+    case 'Z': strcpy (tmp, "UTC"); break;
+    case '%': strcpy (tmp, "%"); break;
+    case 'D': case 'x':
+              sprintf (tmp, "%02d/%02d/%02d", tm->tm_mon + 1, tm->tm_mday, (tm->tm_year + 1900) % 100); break;
+    case 'F': sprintf (tmp, "%d-%02d-%02d", tm->tm_year + 1900, tm->tm_mon + 1, tm->tm_mday); break;
+    case 'R': sprintf (tmp, "%02d:%02d", tm->tm_hour, tm->tm_min); break;
+    case 'T': case 'X':
+              sprintf (tmp, "%02d:%02d:%02d", tm->tm_hour, tm->tm_min, tm->tm_sec); break;
+    case 'r': sprintf (tmp, "%02d:%02d:%02d %s", tm->tm_hour % 12 ? tm->tm_hour % 12 : 12,
+                       tm->tm_min, tm->tm_sec, tm->tm_hour < 12 ? "AM" : "PM"); break;
+    case 'c': sprintf (tmp, "%.3s %.3s %2d %02d:%02d:%02d %d", lf_day_names[tm->tm_wday % 7],
+                       lf_month_names[tm->tm_mon % 12], tm->tm_mday, tm->tm_hour, tm->tm_min,
+                       tm->tm_sec, tm->tm_year + 1900); break;
+    default:  tmp[0] = '%'; tmp[1] = *fmt; tmp[2] = 0;
+              if (*fmt == 0) { fmt--; tmp[1] = 0; }
+    }
+    ok = lf_put (out, max, &n, s);
+  }
+  if (!ok) {                                       /* did not fit: standard says return 0 */
+    out[0] = 0;
+    return 0;
+  }
+  out[n] = 0;
+  return n;
+}

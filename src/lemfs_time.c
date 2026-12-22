@@ -132,7 +132,7 @@ static const char *lf_month_names[] = { "January", "February", "March", "April",
                                         "September", "October", "November", "December" };
 
 /* Append src to out at position *n, never writing past max. Returns 0 when full. */
-static int lf_put (char *out, size_t max, size_t *n, const char *src)
+static int lf_time_put (char *out, size_t max, size_t *n, const char *src)
 {
   while (*src) {
     if (*n + 1 >= max)
@@ -154,7 +154,7 @@ size_t strftime (char *out, size_t max, const char *fmt, const struct tm *tm)
     if (*fmt != '%') {
       tmp[0] = *fmt;
       tmp[1] = 0;
-      ok = lf_put (out, max, &n, tmp);
+      ok = lf_time_put (out, max, &n, tmp);
       continue;
     }
     fmt++;
@@ -208,7 +208,7 @@ size_t strftime (char *out, size_t max, const char *fmt, const struct tm *tm)
     default:  tmp[0] = '%'; tmp[1] = *fmt; tmp[2] = 0;
               if (*fmt == 0) { fmt--; tmp[1] = 0; }
     }
-    ok = lf_put (out, max, &n, s);
+    ok = lf_time_put (out, max, &n, s);
   }
   if (!ok) {                                       /* did not fit: standard says return 0 */
     out[0] = 0;
